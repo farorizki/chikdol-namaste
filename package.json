@@ -1,0 +1,16 @@
+{
+  "name": "chikdol",
+  "version": "1.0.0",
+  "description": "ChikDol — Indonesian Chika Idol Hub",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

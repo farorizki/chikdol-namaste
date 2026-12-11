@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Berita terbaru seputar panggung, rilisan, dan kegiatan grup Chika Idol — ChikDol.">
+    <title>News — ChikDol</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-view="news">
+<a class="skip-link" href="#main">Lewati ke konten</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header is-solid" id="site-header">
+    <div class="container-x header-inner">
+        <a href="index.html" class="brand" aria-label="ChikDol">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.3 6.4L21 11l-6.7 2.6L12 20l-2.3-6.4L3 11l6.7-2.6z"/></svg>
+            </span>
+            <span class="brand-word">CHIKDOL</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navigasi utama">
+            <a href="news.html" data-nav="news" class="is-active" data-i18n="nav.news">News</a>
+            <a href="schedule.html" data-nav="schedule" data-i18n="nav.schedule">Schedule</a>
+            <a href="members.html" data-nav="members" data-i18n="nav.member">Member</a>
+            <a href="mv.html" data-nav="mv" data-i18n="nav.mv">MV</a>
+            <a href="music.html" data-nav="music" data-i18n="nav.music">Music</a>
+            <a href="gallery.html" data-nav="gallery" data-i18n="nav.gallery">Galeri</a>
+            <a href="feedback.html" data-nav="feedback" data-i18n="nav.feedback">Kritik &amp; Saran</a>
+            <a href="admin.html" data-nav="admin" id="nav-admin" class="nav-admin hidden">
+                <span data-i18n="nav.admin">Admin</span>
+                <span class="nav-count" id="nav-count">0</span>
+            </a>
+        </nav>
+
+        <div class="header-actions">
+            <div class="lang-wrap" id="lang-wrap">
+                <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+                    <span id="lang-label">ID</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="lang-menu hidden" id="lang-menu" role="menu">
+                    <button type="button" role="menuitem" data-act="lang" data-lang="id">
+                        <span>Bahasa Indonesia</span><span class="tick">&#10003;</span>
+                    </button>
+                    <button type="button" role="menuitem" data-act="lang" data-lang="en">
+                        <span>English</span><span class="tick">&#10003;</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="icon-btn" id="profile-btn" type="button" data-act="open-profile" aria-label="Profil" style="position:relative">
+                <span class="role-dot" id="role-dot" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20c1.1-3.5 3.9-5.4 7.2-5.4s6.1 1.9 7.2 5.4"/></svg>
+            </button>
+
+            <button class="icon-btn mobile-only" id="menu-btn" type="button" data-act="open-drawer" aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ================= MOBILE DRAWER ================= -->
+<div class="drawer hidden" id="drawer">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+            <a href="index.html" class="brand" data-act="close-drawer">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.3 6.4L21 11l-6.7 2.6L12 20l-2.3-6.4L3 11l6.7-2.6z"/></svg>
+                </span>
+                <span class="brand-word">CHIKDOL</span>
+            </a>
+            <button class="icon-btn" type="button" data-act="close-drawer" aria-label="Tutup">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+
+        <nav class="drawer-links" aria-label="Navigasi seluler">
+            <a href="news.html" data-i18n="nav.news" data-act="close-drawer">News</a>
+            <a href="schedule.html" data-i18n="nav.schedule" data-act="close-drawer">Schedule</a>
+            <a href="members.html" data-i18n="nav.member" data-act="close-drawer">Member</a>
+            <a href="mv.html" data-i18n="nav.mv" data-act="close-drawer">MV</a>
+            <a href="music.html" data-i18n="nav.music" data-act="close-drawer">Music</a>
+            <a href="gallery.html" data-i18n="nav.gallery" data-act="close-drawer">Galeri</a>
+            <a href="feedback.html" data-i18n="nav.feedback" data-act="close-drawer">Kritik &amp; Saran</a>
+            <a href="admin.html" id="drawer-admin" class="hidden" data-i18n="nav.admin" data-act="close-drawer">Admin</a>
+        </nav>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="filter-chip" type="button" data-act="lang" data-lang="id">Bahasa Indonesia</button>
+            <button class="filter-chip" type="button" data-act="lang" data-lang="en">English</button>
+        </div>
+
+        <button class="btn btn-primary" type="button" data-act="open-profile" data-i18n="nav.profile">Profil</button>
+    </div>
+</div>
+
+<main id="main">
+    <!-- ================= NEWS ================= -->
+    <section class="view" id="view-news">
+        <div class="container-x page" style="max-width:1040px">
+            <header class="page-head">
+                <p class="eyebrow" data-i18n="news.eyebrow">News &amp; Updates</p>
+                <h1 class="page-title gradient" data-i18n="news.title">Berita Terbaru</h1>
+                <p class="page-sub" data-i18n="news.sub">Kabar terbaru seputar panggung, rilisan, dan kegiatan grup Chika Idol.</p>
+            </header>
+            <div class="news-list" id="news-list"></div>
+        </div>
+    </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <div class="container-x footer-grid">
+        <div>
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.3 6.4L21 11l-6.7 2.6L12 20l-2.3-6.4L3 11l6.7-2.6z"/></svg>
+                </span>
+                <span class="brand-word">CHIKDOL</span>
+            </a>
+            <p class="footer-note" style="margin-top:14px;max-width:38ch" data-i18n="footer.tagline">Hub penggemar Chika Idol Indonesia. Berita, jadwal, dan profil member dalam satu tempat.</p>
+        </div>
+        <div style="text-align:right">
+            <p class="footer-note" style="margin-top:8px">&copy; <span id="year">2026</span> ChikDol</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ================= MODALS ================= -->
+<div class="modal hidden" id="modal-profile">
+    <div class="modal-card" style="max-width:660px">
+        <button class="modal-x" type="button" data-act="close-modal" aria-label="Tutup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <p class="eyebrow" data-i18n="profile.eyebrow">Akun</p>
+        <h2 class="display" style="margin:0;font-size:1.7rem;letter-spacing:-.02em" data-i18n="profile.title">Pilih Akun</h2>
+        <p style="margin:8px 0 24px;font-size:12.5px;line-height:1.7;color:var(--muted)" data-i18n="profile.subtitle">Masuk sebagai tamu untuk menjelajah, atau sebagai admin untuk mengelola slide beranda.</p>
+
+        <div class="two-col">
+            <div class="account-card" id="account-guest">
+                <div class="account-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20c1.1-3.5 3.9-5.4 7.2-5.4s6.1 1.9 7.2 5.4"/></svg>
+                </div>
+                <h3 class="display" style="margin:0;font-size:1.05rem" data-i18n="profile.guest">Tamu</h3>
+                <p style="margin:8px 0 18px;font-size:12px;line-height:1.7;color:var(--muted)" data-i18n="profile.guestDesc">Lihat berita, jadwal, dan profil member. Bisa mengirim kritik &amp; saran.</p>
+                <button class="btn btn-ghost" id="guest-login" type="button" data-act="guest-login" style="width:100%">
+                    <span data-i18n="profile.guestCta">Masuk sebagai Tamu</span>
+                </button>
+                <p id="guest-state" style="margin:10px 0 0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#ff8b96"></p>
+            </div>
+
+            <div class="account-card" id="account-admin">
+                <div class="account-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.1-7 9-4.1-.9-7-4.6-7-9V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.4"/></svg>
+                </div>
+                <h3 class="display" style="margin:0;font-size:1.05rem" data-i18n="profile.admin">Admin</h3>
+                <p style="margin:8px 0 18px;font-size:12px;line-height:1.7;color:var(--muted)" data-i18n="profile.adminDesc">Akses penuh untuk mengganti slide beranda dan membaca kritik &amp; saran.</p>
+
+                <div id="admin-login-form">
+                    <label class="label" for="admin-code" data-i18n="profile.code">Kode Akses</label>
+                    <input class="input" id="admin-code" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" style="text-align:center;letter-spacing:.4em;margin-bottom:10px">
+                    <button class="btn btn-primary" type="button" data-act="admin-login" style="width:100%">
+                        <span data-i18n="profile.login">Masuk</span>
+                    </button>
+                </div>
+
+                <div id="admin-session" class="hidden">
+                    <p style="margin:0 0 10px;font-size:11.5px;color:#ff8b96" data-i18n="profile.adminActive">Mode admin aktif.</p>
+                    <button class="btn btn-danger" type="button" data-act="logout" style="width:100%">
+                        <span data-i18n="profile.logout">Keluar dari Admin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/core.js"></script>
+<script src="js/news.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

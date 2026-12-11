@@ -804,6 +804,19 @@ function saveNews(event) {
         return;
     }
 
+    const syncPromise = typeof awaitSharedSync === 'function' ? awaitSharedSync() : Promise.resolve(true);
+    syncPromise.then(function (synced) {
+        state.editingNews = null;
+        closeModals();
+        renderAdmin();
+        if (synced) {
+            toast(t('toast.newsSaved'), 'success');
+        } else {
+            toast('Tersimpan lokal, tapi gagal sinkron ke server (cek koneksi/API).', 'error', 5000);
+        }
+    });
+    
+
     state.editingNews = null;
     closeModals();
     renderAdmin();

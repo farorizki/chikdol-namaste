@@ -50,39 +50,50 @@ function flushSharedSync() {
     syncState.pendingBatch = {};
 
     const keys = Object.keys(batch);
-    if (!keys.length || !isHttpOrigin()) return Promise.resolve();
+    if (!keys.length || !isHttpOrigin()) return Promise.resolve(true);
 
     const payloadText = JSON.stringify({
         clientId: SYNC_CLIENT_ID,
         data: batch
     });
 
-    const opts = {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: payloadText
-    };
-    if (payloadText.length < 60000) {
-        opts.keepalive = true;
-    }
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeoutId = controller ? window.setTimeout(function () { controller.abort(); }, 20000) : null;
 
     syncState.flushChain = syncState.flushChain.then(function () {
-        return fetch('/api/state', opts)
+        return fetch('/api/state', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: payloadText,
+            cache: 'no-store',
+            signal: controller ? controller.signal : undefined
+        })
             .then(function (res) {
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 return res.json();
             })
             .then(function (result) {
+                if (timeoutId) window.clearTimeout(timeoutId);
                 syncState.available = true;
                 if (result && typeof result.version === 'number') {
                     syncState.version = result.version;
                 }
+                return true;
             })
             .catch(function (err) {
+                if (timeoutId) window.clearTimeout(timeoutId);
                 console.warn('ChikDol online sync failed:', err);
+                return false;
             });
     });
 
+    return syncState.flushChain;
+}
+
+function awaitSharedSync() {
+    if (syncState.flushScheduled) {
+        return Promise.resolve().then(flushSharedSync);
+    }
     return syncState.flushChain;
 }
 

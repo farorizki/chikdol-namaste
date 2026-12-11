@@ -535,7 +535,7 @@ async function init() {
     bindEvents();
 
     if (typeof fetchServerState === 'function') {
-        await fetchServerState({ timeoutMs: 2500 });
+        await fetchServerState({ timeoutMs: 8000, refresh: true });
     }
 
     if (typeof initScheduleDefaults === 'function') initScheduleDefaults();
